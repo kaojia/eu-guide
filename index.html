@@ -316,6 +316,7 @@ footer .fd{font-size:13.5px; color:#93AABF; margin-top:14px; border-top:1px soli
 .nores.show{display:block}
 mark{background:#FFF1A8; color:inherit; padding:0 1px}
 mark.cur{background:#FFB547; outline:2px solid #F59E0B}
+code{font-family:Consolas,monospace; background:#F1F5F9; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:.92em}
 
 @media(max-width:760px){
   .paths{grid-template-columns:1fr}
@@ -428,6 +429,7 @@ mark.cur{background:#FFB547; outline:2px solid #F59E0B}
     <a href="#q-register"><span class="e">📋</span>怎麼註冊？</a>
     <a href="#fig-fulfillment"><span class="e">🚚</span>物流怎麼選？</a>
     <a href="#q-money"><span class="e">💶</span>錢怎麼收？</a>
+    <a href="#q-merchant-token"><span class="e">🔎</span>賣家代號在哪？</a>
     <a href="#glossary"><span class="e">📖</span>名詞看不懂</a>
     <a href="#q-contact"><span class="e">📞</span>聯繫客戶經理</a>
   </div>
@@ -931,6 +933,18 @@ mark.cur{background:#FFB547; outline:2px solid #F59E0B}
       <p>再確認三個一致性：①身分證明姓名＝登記表法定代表人姓名＝後台姓名；②帳單上的公司名與地址＝營業執照；③個人帳單地址＝後台填的居住地址。</p>
       <p>仍卡關就把被退的訊息截圖給客戶經理，我可以協助判讀退件原因並在內部協助跟進。</p>
     </div></details>
+
+    <h3 id="q-merchant-token">🔎 如何找到賣家代號（Merchant Token）</h3>
+    <p>客戶經理、服務商（稅代、物流商、ERP）請你提供「賣家代號」或「Seller ID」時，指的就是後台的 <b>Merchant Token（賣家記號）</b>：通常是 <b>A 開頭、十幾碼的英數字</b>，例如 <code>A1B2C3D4E5F6G7</code>。</p>
+    <p><b>方法一：從賣家後台查（最準）</b></p>
+    <ol>
+      <li>登入 <a href="https://sellercentral-europe.amazon.com/" target="_blank" rel="noopener noreferrer">歐洲站賣家後台</a>。</li>
+      <li>點右上角 <b>⚙️ 設定（Settings）</b> → <b>帳戶資訊（Account Info）</b>。</li>
+      <li>在 <b>業務資訊（Business Information）</b> 區塊點 <b>賣家記號（Merchant Token）</b>，畫面上的 A 開頭代碼就是你的賣家代號。</li>
+    </ol>
+    <p><b>方法二：從前台店鋪網址查</b>——在 Amazon 前台打開自己任一商品，點「賣家名稱（Sold by）」進入店鋪頁，網址裡 <code>seller=</code> 後面那串 A 開頭代碼就是賣家代號。</p>
+    <div class="note warn"><b>看不到「賣家記號」？</b>這個欄位只有帳號擁有人（Account Owner）或被開放權限的使用者看得到。請帳號擁有人到 <b>設定 → 使用者權限（User Permissions）</b> 幫你開啟，或直接請擁有人查。<br>
+    <b>不要搞混：</b>賣家代號 ≠ 店鋪名稱（Display Name）≠ VAT 稅號 ≠ 登入 Email。賣家代號<b>不是密碼</b>，可以提供給客戶經理與服務商，但後台帳密與兩步驗證碼請勿外流。</div>
 
     <h3>✅ 帳號開通後 — 共通設定</h3>
     <div class="checklist" data-cl="02">
@@ -2406,6 +2420,7 @@ mark.cur{background:#FFB547; outline:2px solid #F59E0B}
         <tr><td><b>Featured Offer</b></td><td><small>—</small></td><td>商品頁上預設的購買選項（俗稱購物車／Buy Box），廣告與銷量都和它有關</td></tr>
         <tr><td><b>BAV</b></td><td><small>Bank Account Verification</small></td><td>第三方收款帳戶（Payoneer 等）的銀行帳戶驗證，和 KYC 是兩條線</td></tr>
         <tr><td><b>Pending TM</b></td><td><small>Pending Trademark</small></td><td>商標還在審、但已取得申請回執，就能先做品牌註冊</td></tr>
+        <tr><td><b>Merchant Token</b></td><td><small>賣家記號／Seller ID</small></td><td>賣家代號，A 開頭的英數字代碼，在 設定 → 帳戶資訊 → 業務資訊 查（見 <a href="#q-merchant-token">02</a>）</td></tr>
         <tr><td><b>BSA</b></td><td><small>Business Solutions Agreement</small></td><td>亞馬遜服務商業解決方案協議，賣家與亞馬遜之間的主合約</td></tr>
         <tr><td><b>KYC</b></td><td><small>Know Your Customer</small></td><td>賣家身分與公司資質審核；歐洲站開戶的第一關（見 <a href="#sec02">02</a>）</td></tr>
         <tr><td><b>UBO</b></td><td><small>Ultimate Beneficial Owner</small></td><td>最終受益人：直接或間接持股 25% 以上的人，KYC 要提供</td></tr>
