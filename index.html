@@ -315,6 +315,7 @@ footer .fd{font-size:13.5px; color:#93AABF; margin-top:14px; border-top:1px soli
 .nores{background:#fff; border:1px dashed var(--line); border-radius:10px; padding:22px; text-align:center; color:var(--ink-3); font-size:15px; display:none}
 .nores.show{display:block}
 mark{background:#FFF1A8; color:inherit; padding:0 1px}
+mark.cur{background:#FFB547; outline:2px solid #F59E0B}
 
 @media(max-width:760px){
   .paths{grid-template-columns:1fr}
@@ -2631,9 +2632,40 @@ mark{background:#FFF1A8; color:inherit; padding:0 1px}
     });
   });
   var qi = document.getElementById('q'), tmr;
+  // 搜尋後自動捲到符合處；按 Enter 跳下一個（Shift+Enter 上一個）
+  var hitIdx = -1;
+  function visibleHits(){
+    return Array.prototype.filter.call(document.querySelectorAll('.chapter:not(.hide) mark'), function(m){
+      return m.offsetParent !== null;
+    });
+  }
+  function goHit(step){
+    var hits = visibleHits();
+    if(!hits.length){
+      var first = document.querySelector('.chapter:not(.hide)');
+      if(first) first.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    hits.forEach(function(m){ m.classList.remove('cur'); });
+    hitIdx = step === 0 ? 0 : (hitIdx + step + hits.length) % hits.length;
+    var m = hits[hitIdx];
+    m.classList.add('cur');
+    m.scrollIntoView({behavior:'smooth', block:'center'});
+  }
   qi.addEventListener('input', function(){
     clearTimeout(tmr);
-    tmr = setTimeout(function(){ term = qi.value.trim(); apply(); }, 200);
+    tmr = setTimeout(function(){
+      term = qi.value.trim(); apply(); hitIdx = -1;
+      if(term) goHit(0);
+    }, 300);
+  });
+  qi.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    clearTimeout(tmr);
+    var v = qi.value.trim();
+    if(v !== term){ term = v; apply(); hitIdx = -1; if(term) goHit(0); return; }
+    if(term) goHit(e.shiftKey ? -1 : 1);
   });
   document.addEventListener('click', function(e){
     var a = e.target.closest('a[href^="#"]'); if(!a) return;
